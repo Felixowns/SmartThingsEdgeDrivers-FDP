@@ -162,7 +162,7 @@ Ring issues a new refresh token as the bridge uses it, and older tokens eventual
 
 1. Start the bridge first.
 2. In the SmartThings app, go to **+ → Add device → Scan for nearby devices**.
-3. The driver reads `/api/devices` from the bridge and creates one device per Ring sensor, light and window group. Discovery uses `192.168.1.17:8080` by default, or the bridge address of an existing Ring LAN Bridge device.
+3. The driver reads `/api/devices` from the bridge and creates one device per Ring sensor, light and window group. Discovery uses `192.168.1.215:8091` by default, or the bridge address of an existing Ring LAN Bridge device.
 4. If your bridge uses another address: after the first device is created, open its **⋮ → Settings**, set **Bridge IP Address** and **Bridge Port**, then scan again. Each device keeps its own bridge settings.
 5. Move the new devices into the right rooms.
 
@@ -235,8 +235,8 @@ Every Ring LAN Bridge device has:
 
 | Setting | Default | Description |
 |---|---|---|
-| Bridge IP Address | `192.168.1.17` | IP of the device running `ring-bridge.js` |
-| Bridge Port | `8080` | Port the bridge listens on |
+| Bridge IP Address | `192.168.1.215` | IP of the device running `ring-bridge.js` |
+| Bridge Port | `8091` | Port the bridge listens on |
 
 Changing either one takes effect right away. The driver re-registers with the bridge and refreshes.
 

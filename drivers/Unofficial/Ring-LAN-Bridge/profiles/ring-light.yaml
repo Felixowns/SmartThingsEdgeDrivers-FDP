@@ -14,11 +14,11 @@ preferences:
     preferenceType: string
     definition:
       stringType: text
-      default: "192.168.1.17"
+      default: "192.168.1.215"
   - name: bridgePort
     title: "Bridge Port"
     preferenceType: integer
     definition:
-      default: 8080
+      default: 8091
       minimum: 1
       maximum: 65535
