@@ -26,6 +26,14 @@ The driver keeps four decimals (0.1 ppb). The stock Matter Sensor driver rounds 
 
 After 20 minutes without data the firmware reports "no value". Air quality changes to Unknown, but the temperature, humidity and dust tiles keep their last reading, because SmartThings has no "unknown" for them.
 
+## Wireless firmware updates
+
+Needs firmware with the wireless update mode. In the SmartThings app, open the device, tap ⋮ then **Settings**, and change **Wireless firmware update** from Idle to **Start update mode**. The driver sends the Matter Identify command TriggerEffect with effect 0x0B (channel change), and the board restarts into its Wi-Fi update mode. The sensor is offline in SmartThings until it returns to Thread.
+
+- It is sent once, only when the setting changes from Idle to Start. Installing, switching drivers or restarting the hub never sends it.
+- Set it back to Idle afterwards. The next update needs a new change from Idle to Start.
+- If nothing happens (for example, the sensor was offline), set Idle, then choose Start again.
+
 ## Install
 
 From the repo root:

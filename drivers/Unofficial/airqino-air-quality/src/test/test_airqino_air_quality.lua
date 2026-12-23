@@ -6,6 +6,7 @@ local data_types = require "st.matter.data_types"
 local t_utils = require "integration_test.utils"
 
 local AirQuality = clusters.AirQuality
+local Identify = clusters.Identify
 local TempMeas = clusters.TemperatureMeasurement
 local Humidity = clusters.RelativeHumidityMeasurement
 local Pm25 = clusters.Pm25ConcentrationMeasurement
@@ -20,6 +21,7 @@ local UGM3 = "μg/m^3"
 -- Same clusters and features as the AirQinoMatter firmware: PM has a value only, gases also have a level
 local mock_device = test.mock_device.build_test_matter_device({
   profile = t_utils.get_profile_definition("airqino-air-quality.yml"),
+  preferences = { wirelessUpdate = "idle" },
   manufacturer_info = { vendor_id = 0xFFF1, product_id = 0x8000 },
   endpoints = {
     {
@@ -34,6 +36,7 @@ local mock_device = test.mock_device.build_test_matter_device({
     {
       endpoint_id = ENDPOINT,
       clusters = {
+        { cluster_id = Identify.ID, cluster_type = "SERVER" },
         { cluster_id = AirQuality.ID, cluster_type = "SERVER", feature_map = 15 },
         { cluster_id = TempMeas.ID, cluster_type = "SERVER" },
         { cluster_id = Humidity.ID, cluster_type = "SERVER" },
@@ -98,6 +101,17 @@ end
 
 local function expect(event)
   test.socket.capability:__expect_send(mock_device:generate_test_message("main", event))
+end
+
+local function change_preferences(preferences)
+  test.socket.device_lifecycle:__queue_receive(mock_device:generate_info_changed({ preferences = preferences }))
+end
+
+local function expect_update_command()
+  test.socket.matter:__expect_send({
+    mock_device.id,
+    Identify.server.commands.TriggerEffect(mock_device, ENDPOINT, 0x0B, 0x00),
+  })
 end
 
 local function test_init()
@@ -187,5 +201,49 @@ test.register_coroutine_test("Null readings are ignored, not shown as 0", functi
   receive(TempMeas.attributes.MeasuredValue, 2320)
   expect(capabilities.temperatureMeasurement.temperature({ value = 23.2, unit = "C" }))
 end, opts)
+
+test.register_coroutine_test("Wireless update is sent once each time the setting goes from idle to start", function()
+  test.wait_for_events()
+  change_preferences({ wirelessUpdate = "start" })
+  expect_update_command()
+  test.wait_for_events()
+  -- Another setting changing while it still says start
+  change_preferences({ wirelessUpdate = "start", tempOffset = 1 })
+  test.wait_for_events()
+  change_preferences({ wirelessUpdate = "idle" })
+  test.wait_for_events()
+  change_preferences({ wirelessUpdate = "start" })
+  expect_update_command()
+end, opts)
+
+test.register_coroutine_test("Install, driver switch and unrelated changes never start a wireless update", function()
+  test.wait_for_events()
+  test.socket.device_lifecycle:__queue_receive({ mock_device.id, "added" })
+  test.wait_for_events()
+  test.socket.device_lifecycle:__queue_receive({ mock_device.id, "driverSwitched" })
+  mock_device:expect_metadata_update({ provisioning_state = "PROVISIONED" })
+  test.wait_for_events()
+  change_preferences({ tempOffset = 1 })
+end, opts)
+
+-- As after a hub restart with the setting left on start (init runs before every test)
+local restarted = { min_api_version = 17, test_init = function()
+  rawget(mock_device, "raw_st_data").preferences.wirelessUpdate = "start"
+  test_init()
+end }
+test.register_coroutine_test("A hub restart with the setting left on start sends nothing", function()
+  test.wait_for_events()
+  change_preferences({ wirelessUpdate = "start", tempOffset = 1 })
+end, restarted)
+
+-- As when the device arrives from a driver that doesn't have the setting
+local no_setting = { min_api_version = 17, test_init = function()
+  rawget(mock_device, "raw_st_data").preferences.wirelessUpdate = nil
+  test_init()
+end }
+test.register_coroutine_test("The setting first appearing as start sends nothing", function()
+  test.wait_for_events()
+  change_preferences({ wirelessUpdate = "start" })
+end, no_setting)
 
 test.run_registered_tests()
