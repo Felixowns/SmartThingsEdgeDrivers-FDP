@@ -5,28 +5,23 @@ components:
     capabilities:
       - id: temperatureMeasurement
         version: 1
-      - id: thermostatHeatingSetpoint
-        version: 1
       - id: thermostatOperatingState
+        version: 1
+      - id: thermostatHeatingSetpoint
         version: 1
       - id: refresh
         version: 1
     categories:
       - name: Thermostat
-  - id: spaStatus
-    label: "Spa status"
+  - id: heaterA
+    label: "Heater sensor A"
     capabilities:
-      - id: mode
+      - id: temperatureMeasurement
         version: 1
-  - id: circulation
-    label: "Circulation pump"
+  - id: heaterB
+    label: "Heater sensor B"
     capabilities:
-      - id: mode
-        version: 1
-  - id: filterCycle
-    label: "Filter cycle"
-    capabilities:
-      - id: mode
+      - id: temperatureMeasurement
         version: 1
   - id: heatMode
     label: "Heat mode"
@@ -35,6 +30,16 @@ components:
         version: 1
   - id: tempRange
     label: "Temperature range"
+    capabilities:
+      - id: mode
+        version: 1
+  - id: spaStatus
+    label: "Spa status"
+    capabilities:
+      - id: mode
+        version: 1
+  - id: circulation
+    label: "Circulation pump"
     capabilities:
       - id: mode
         version: 1
@@ -63,15 +68,66 @@ components:
     capabilities:
       - id: switch
         version: 1
-  - id: heaterA
-    label: "Heater sensor A"
+  - id: filterCycle
+    label: "Filter cycle"
     capabilities:
-      - id: temperatureMeasurement
+      - id: mode
         version: 1
-  - id: heaterB
-    label: "Heater sensor B"
+  - id: filter1
+    label: "Filter 1"
     capabilities:
-      - id: temperatureMeasurement
+      - id: mode
+        version: 1
+  - id: filter2
+    label: "Filter 2"
+    capabilities:
+      - id: switch
+        version: 1
+      - id: mode
+        version: 1
+  - id: reminder
+    label: "Reminder"
+    capabilities:
+      - id: mode
+        version: 1
+      - id: momentary
+        version: 1
+  - id: lastFault
+    label: "Last fault"
+    capabilities:
+      - id: mode
+        version: 1
+  - id: gfci
+    label: "GFCI test"
+    capabilities:
+      - id: mode
+        version: 1
+  - id: hold
+    label: "Hold / Soak"
+    capabilities:
+      - id: switch
+        version: 1
+      - id: momentary
+        version: 1
+  - id: reminders
+    label: "Reminders"
+    capabilities:
+      - id: switch
+        version: 1
+  - id: clock24
+    label: "24-hour clock"
+    capabilities:
+      - id: switch
+        version: 1
+  - id: cleanup
+    label: "Cleanup cycle"
+    capabilities:
+      - id: mode
+        version: 1
+  - id: m8
+    label: "M8 smart sampling"
+    capabilities:
+      - id: switch
         version: 1
 preferences:
   - name: epThermostat
@@ -205,6 +261,42 @@ preferences:
       minimum: 50
       maximum: 104
       default: 104
+  - name: f1Start
+    title: "Filter 1 start (e.g. 8:00 PM)"
+    description: "Type a start time like 8:00 PM, 8pm or 20:00. Rounded to 15 minutes. Leave empty to keep the spa's setting."
+    required: false
+    preferenceType: string
+    definition:
+      stringType: text
+      minLength: 0
+      maxLength: 12
+  - name: f1Duration
+    title: "Filter 1 duration (e.g. 2:00)"
+    description: "Type a length like 2:00, 2h30 or 90m. Up to 24:00 (runs all day). Rounded to 15 minutes."
+    required: false
+    preferenceType: string
+    definition:
+      stringType: text
+      minLength: 0
+      maxLength: 12
+  - name: f2Start
+    title: "Filter 2 start (e.g. 8:00 AM)"
+    description: "Type a start time like 8:00 AM or 08:00. Turn Filter 2 on with its switch on the main screen."
+    required: false
+    preferenceType: string
+    definition:
+      stringType: text
+      minLength: 0
+      maxLength: 12
+  - name: f2Duration
+    title: "Filter 2 duration (e.g. 2:00)"
+    description: "Type a length like 2:00, 2h30 or 90m. Rounded to 15 minutes."
+    required: false
+    preferenceType: string
+    definition:
+      stringType: text
+      minLength: 0
+      maxLength: 12
   - name: pollMinutes
     title: "Temp read interval (min)"
     description: "How often to re-read water and heater temps so the history has no gaps. 0 = off"

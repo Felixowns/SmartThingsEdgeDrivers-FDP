@@ -71,6 +71,39 @@ local STATUS_TILES = {
                   modes = { "Off", "Filter 1", "Filter 2", "Filter 1 + 2" } },
 }
 local FIELD_TILE_VALUE = "tile_value_"   -- + role: last real value, re-emitted when someone picks another
+
+-- EP 15-29 (firmware 2026-11-29). Fixed IDs: added after pairing and created a few seconds after an ESP boot.
+-- Read-only Mode tiles use STATUS_TILES (index list, or a sparse labels table keyed by mode number).
+STATUS_TILES.reminder = { ep = 20, comp = "reminder",
+  modes = { "None", "Clean filter", "Check pH", "Check sanitizer", "Other message", "Set time" } }
+local FAULT_LABELS = {
+  [0] = "None", [15] = "Sensors out of sync", [16] = "Water flow low", [17] = "Water flow failed",
+  [18] = "Settings reset", [19] = "Priming mode", [20] = "Clock failed", [21] = "Settings reset",
+  [22] = "Program memory failure", [26] = "Sensors out of sync - call for service", [27] = "Heater is dry",
+  [28] = "Heater may be dry", [29] = "Water too hot", [30] = "Heater too hot", [31] = "Sensor A fault",
+  [32] = "Sensor B fault", [34] = "Pump may be stuck on", [35] = "Hot fault", [36] = "GFCI test failed",
+  [37] = "Standby mode (hold)", [255] = "Other fault",
+}
+local FAULT_ORDER = { 0, 15, 16, 17, 18, 19, 20, 22, 26, 27, 28, 29, 30, 31, 32, 34, 35, 36, 37, 255 }
+local FAULT_MODES = {}
+for _, n in ipairs(FAULT_ORDER) do table.insert(FAULT_MODES, FAULT_LABELS[n]) end
+STATUS_TILES.lastFault = { ep = 22, comp = "lastFault", modes = FAULT_MODES, labels = FAULT_LABELS,
+  fallback = "Other fault" }
+STATUS_TILES.gfci = { ep = 23, comp = "gfci", modes = { "Not reported", "Passed", "Failed" } }
+
+-- On/Off endpoints shown as switches. Role = component id.
+local EXTRA_SWITCHES = { filter2 = 17, reminders = 24, clock24 = 25, m8 = 27, hold = 28 }
+-- Momentary buttons: send On, the ESP turns them off again by itself (that report is ignored).
+local MOMENTARY = { clearReminder = { ep = 21, comp = "reminder" }, soak = { ep = 29, comp = "hold" } }
+-- Writable Mode Select: Cleanup cycle (mode = half hours)
+local CLEANUP_MODES = { "Off", "0:30", "1:00", "1:30", "2:00", "2:30", "3:00", "3:30", "4:00" }
+local CLEANUP_EP = 26
+-- Filter schedule: Mode Select endpoints, mode = quarter hours. Set from typed Settings fields.
+local FILTER_EPS = { f1Start = 15, f1Dur = 16, f2Start = 18, f2Dur = 19 }
+local FILTER_PREFS = { f1Start = "f1Start", f1Dur = "f1Duration", f2Start = "f2Start", f2Dur = "f2Duration" }
+local FIELD_FILTER = "filter_q_"   -- + role: last quarter-hour value from the spa
+local FIELD_CLOCK24 = "clock_24h"
+local FIELD_F2_ON = "filter2_enabled"
 local RANGE_LOW, RANGE_HIGH = "Low", "High"
 local RANGE_MODES = { RANGE_LOW, RANGE_HIGH }
 local FIELD_LIM_MIN = "limit_min_f"   -- setpoint limits from the firmware (follow the Low/High range)
@@ -187,10 +220,15 @@ local function build_endpoint_map(device)
     end
   end
 
-  -- 2d. read-only status endpoints 11-14 (fixed IDs; added after pairing like 8/9/10)
-  for role, t in pairs(STATUS_TILES) do
-    if not map[role] and not used[t.ep] then map[role] = t.ep; used[t.ep] = true end
+  -- 2d. fixed endpoints 11-29 (added after pairing like 8/9/10). Reserved before the pumps.
+  local function reserve(role, ep)
+    if not map[role] and not used[ep] then map[role] = ep; used[ep] = true end
   end
+  for role, t in pairs(STATUS_TILES) do reserve(role, t.ep) end
+  for role, ep in pairs(EXTRA_SWITCHES) do reserve(role, ep) end
+  for role, t in pairs(MOMENTARY) do reserve(role, t.ep) end
+  for role, ep in pairs(FILTER_EPS) do reserve(role, ep) end
+  reserve("cleanup", CLEANUP_EP)
 
   -- 2c. temperature range (On/Off plug, EP 10). Reserved before the pumps so it's never taken for a pump.
   -- Like 8/9 it was added after pairing, so it may be missing from SmartThings' endpoint list: use the fixed ID.
@@ -298,7 +336,13 @@ local function attribute_list(device)
     add(map.spaStatus, ModeSelect.attributes.CurrentMode)
     add(map.heatDetail, ModeSelect.attributes.CurrentMode)
     add(map.filterCycle, ModeSelect.attributes.CurrentMode)
+    add(map.reminder, ModeSelect.attributes.CurrentMode)
+    add(map.lastFault, ModeSelect.attributes.CurrentMode)
+    add(map.gfci, ModeSelect.attributes.CurrentMode)
+    add(map.cleanup, ModeSelect.attributes.CurrentMode)
+    for role in pairs(FILTER_EPS) do add(map[role], ModeSelect.attributes.CurrentMode) end
   end
+  for role in pairs(EXTRA_SWITCHES) do add(map[role], OnOff.attributes.OnOff) end
   if BooleanState then add(map.circulation, BooleanState.attributes.StateValue) end
   add(map.heaterA, TempMeas.attributes.MeasuredValue)
   add(map.heaterB, TempMeas.attributes.MeasuredValue)
@@ -335,7 +379,8 @@ end
 
 local function emit_setpoint_range(device)
   local min_f, max_f = setpoint_limits(device)
-  device:emit_event(capabilities.thermostatHeatingSetpoint.heatingSetpointRange(
+  device:emit_component_event(device.profile.components.heatSetpoint or device.profile.components.main,
+    capabilities.thermostatHeatingSetpoint.heatingSetpointRange(
     { value = { minimum = min_f, maximum = max_f, step = 1 }, unit = "F" },
     { visibility = { displayed = false } }))
 end
@@ -372,11 +417,104 @@ local function emit_static(device)
   end
 
   emit_supported_modes(device, "heatMode", HEAT_MODES)
+  emit_supported_modes(device, "cleanup", CLEANUP_MODES)
 end
 
 ----------------------------------------------------------------------
 -- attribute handlers
 ----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+-- filter schedule: formatting, typed-time parsing, tiles
+----------------------------------------------------------------------
+
+local function fmt_clock(q, h24)                     -- q = quarter hours since midnight
+  local h, m = math.floor(q / 4) % 24, (q % 4) * 15
+  if h24 then return string.format("%02d:%02d", h, m) end
+  local h12 = h % 12
+  if h12 == 0 then h12 = 12 end
+  return string.format("%d:%02d %s", h12, m, h < 12 and "AM" or "PM")
+end
+
+local function fmt_dur(q) return string.format("%d:%02d", math.floor(q / 4), (q % 4) * 15) end
+
+local function trim(str) return (tostring(str or ""):gsub("^%s+", ""):gsub("%s+$", "")) end
+
+-- Start time -> quarter hour 0-95, or nil. Accepts 20:00, 8:00 PM, 8pm, 8:30p, 2030, 830pm, 20.
+local function parse_start(str)
+  local s = trim(str):lower():gsub("%.", ""):gsub("%s+", " ")
+  if s == "" then return nil end
+  local h, m, ap
+  h, m, ap = s:match("^(%d%d?):(%d%d) ?([ap]?)m?$")
+  if not h then h, m, ap = s:match("^(%d%d?)(%d%d) ?([ap]?)m?$") end
+  if not h then h, ap = s:match("^(%d%d?) ?([ap]?)m?$"); m = "0" end
+  if not h then return nil end
+  h, m = tonumber(h), tonumber(m)
+  if m > 59 then return nil end
+  if ap ~= "" then
+    if h < 1 or h > 12 then return nil end
+    if ap == "p" and h < 12 then h = h + 12 end
+    if ap == "a" and h == 12 then h = 0 end
+  elseif h > 23 then
+    return nil
+  end
+  return math.floor((h * 60 + m + 7) / 15) % 96   -- nearest 15 min
+end
+
+-- Duration -> quarter hours 1-96, or nil. Accepts 2:30, 2, 2.5, 2h, 2h30, 2h 30m, 90m, 150min.
+local function parse_duration(str)
+  local s = trim(str):lower():gsub("%s+", "")
+  if s == "" then return nil end
+  local mins
+  local h, m = s:match("^(%d%d?):(%d%d)$")
+  if h then mins = tonumber(h) * 60 + tonumber(m) end
+  if not mins then h, m = s:match("^(%d%d?)h(%d%d?)m?i?n?$"); if h then mins = tonumber(h) * 60 + tonumber(m) end end
+  if not mins then m = s:match("^(%d+)m[in]*$"); if m then mins = tonumber(m) end end
+  if not mins then h = s:match("^(%d+%.?%d*)h?r?s?$"); if h then mins = tonumber(h) * 60 end end
+  if not mins or mins > 24 * 60 then return nil end
+  local q = math.floor((mins + 7) / 15)
+  if q < 1 then q = 1 end
+  return q
+end
+
+-- Filter tiles: read-only Mode tiles with one driver-built line, e.g. "8:00 PM - 10:00 PM (2:00)".
+local function update_filter_tile(device, which)
+  local comp = device.profile.components[which == 1 and "filter1" or "filter2"]
+  if not comp then return end
+  local s = device:get_field(FIELD_FILTER .. (which == 1 and "f1Start" or "f2Start"))
+  local d = device:get_field(FIELD_FILTER .. (which == 1 and "f1Dur" or "f2Dur"))
+  if s == nil or d == nil then return end
+  local h24 = device:get_field(FIELD_CLOCK24) == true
+  local text
+  if d >= 96 then text = "All day (24:00)"
+  else text = string.format("%s - %s (%s)", fmt_clock(s, h24), fmt_clock(s + d, h24), fmt_dur(d)) end
+  if which == 2 and device:get_field(FIELD_F2_ON) == false then text = "Off - " .. text end
+  device:set_field(FIELD_TILE_VALUE .. (which == 1 and "filter1" or "filter2"), text)
+  device:emit_component_event(comp, capabilities.mode.supportedModes({ text }, { visibility = { displayed = false } }))
+  if capabilities.mode.supportedArguments then
+    device:emit_component_event(comp, capabilities.mode.supportedArguments({ text }, { visibility = { displayed = false } }))
+  end
+  device:emit_component_event(comp, capabilities.mode.mode(text))
+end
+
+-- Typed Settings fields -> ChangeToMode on EP 15/16/18/19. Only fields that changed are sent.
+local function apply_filter_prefs(device, old_prefs)
+  if not ModeSelect then return end
+  local map = get_map(device)
+  for role, pref in pairs(FILTER_PREFS) do
+    local new = trim((device.preferences or {})[pref])
+    local old = trim((old_prefs or {})[pref])
+    if new ~= "" and new ~= old then
+      local q = role:find("Start") and parse_start(new) or parse_duration(new)
+      if q == nil then
+        log.warn(string.format("[balboa] can't read %s = '%s' (examples: 8:00 PM, 20:00, 2:30)", pref, new))
+      elseif map[role] then
+        log.info(string.format("[balboa] %s = '%s' -> mode %d", pref, new, q))
+        device:send(ModeSelect.server.commands.ChangeToMode(device, map[role], q))
+      end
+    end
+  end
+end
 
 local function onoff_handler(driver, device, ib, response)
   local role = role_for_endpoint(device, ib.endpoint_id)
@@ -386,7 +524,16 @@ local function onoff_handler(driver, device, ib, response)
     emit(device, "pump1", capabilities.mode.mode(on and MODE_HIGH or MODE_OFF))
   elseif role == "range" then
     emit(device, "tempRange", capabilities.mode.mode(on and RANGE_HIGH or RANGE_LOW))
+  elseif MOMENTARY[role] then
+    return                                  -- the ESP's own auto-off after a button press
   elseif role ~= "thermostat" then
+    if role == "clock24" then
+      device:set_field(FIELD_CLOCK24, on, { persist = true })
+      update_filter_tile(device, 1); update_filter_tile(device, 2)
+    elseif role == "filter2" then
+      device:set_field(FIELD_F2_ON, on, { persist = true })
+      update_filter_tile(device, 2)
+    end
     emit(device, role, on and capabilities.switch.switch.on() or capabilities.switch.switch.off())
   end
 end
@@ -448,7 +595,8 @@ local function setpoint_handler(driver, device, ib, response)
   if v == nil then return end
   -- Report in whole °F so the app's +/- moves in 1 °F steps
   local f = math.floor(c_to_f(v / 100.0) + 0.5)
-  emit(device, "thermostat", capabilities.thermostatHeatingSetpoint.heatingSetpoint({ value = f, unit = "F" }))
+  emit(device, device.profile.components.heatSetpoint and "heatSetpoint" or "thermostat",
+    capabilities.thermostatHeatingSetpoint.heatingSetpoint({ value = f, unit = "F" }))
 end
 
 local function running_state_handler(driver, device, ib, response)
@@ -511,14 +659,32 @@ end
 local function current_mode_handler(driver, device, ib, response)
   local role = role_for_endpoint(device, ib.endpoint_id)
   if role and STATUS_TILES[role] and role ~= "circulation" then
+    local t = STATUS_TILES[role]
     local v = raw(ib.data.value)
     if type(v) ~= "number" then return end
-    local label = STATUS_TILES[role].modes[v + 1]
+    local label
+    if t.labels then label = t.labels[v] else label = t.modes[v + 1] end
     if not label then
       log.warn(string.format("[balboa] %s: unexpected mode %s", role, tostring(v)))
-      label = (role == "spaStatus") and "Unknown" or nil
+      label = t.fallback or ((role == "spaStatus") and "Unknown" or nil)
     end
     if label then emit_tile(device, role, label) end
+    return
+  end
+  if role and FILTER_EPS[role] then
+    local v = raw(ib.data.value)
+    if type(v) ~= "number" then return end
+    device:set_field(FIELD_FILTER .. role, v, { persist = true })
+    update_filter_tile(device, role:sub(1, 2) == "f1" and 1 or 2)
+    return
+  end
+  if role == "cleanup" then
+    local v = raw(ib.data.value)
+    local label = type(v) == "number" and CLEANUP_MODES[v + 1]
+    if label then
+      device:set_field(FIELD_TILE_VALUE .. "cleanup", label, { persist = true })
+      emit(device, "cleanup", capabilities.mode.mode(label))
+    end
     return
   end
   if role ~= "pump1" then return end
@@ -674,6 +840,8 @@ local function device_init(driver, device)
   emit_static(device)
   subscribe(device)
   schedule_poll(device)
+  -- EP 15-29 appear a few seconds after the ESP boots: subscribe and read again shortly after.
+  device.thread:call_with_delay(20, function() subscribe(device); refresh(device) end, "balboa-late-eps")
 end
 
 local function device_added(driver, device)
@@ -691,6 +859,7 @@ local function info_changed(driver, device, event, args)
     refresh(device)
   end
   if args.old_st_store.preferences.pollMinutes ~= device.preferences.pollMinutes then schedule_poll(device) end
+  apply_filter_prefs(device, args.old_st_store.preferences)
   emit_static(device)
 end
 
@@ -742,6 +911,21 @@ local driver = MatterDriver("balboa-spa-controller", {
       [capabilities.mode.commands.setMode.NAME] = function(driver, device, cmd)
         if cmd.component == "heatMode" then return set_heat_mode(driver, device, cmd) end
         if cmd.component == "tempRange" then return set_temp_range(driver, device, cmd) end
+        if cmd.component == "cleanup" then
+          for i, label in ipairs(CLEANUP_MODES) do
+            if label == cmd.args.mode and get_map(device).cleanup and ModeSelect then
+              return device:send(ModeSelect.server.commands.ChangeToMode(device, get_map(device).cleanup, i - 1))
+            end
+          end
+          return
+        end
+        if cmd.component == "filter1" or cmd.component == "filter2" then
+          -- schedule tiles are read-only (set the times in Settings): snap back
+          local cur = device:get_field(FIELD_TILE_VALUE .. cmd.component)
+          if cur then device:emit_component_event(device.profile.components[cmd.component],
+            capabilities.mode.mode(cur, { state_change = true })) end
+          return
+        end
         for role, t in pairs(STATUS_TILES) do
           if cmd.component == t.comp then
             -- read-only: snap the tile back to the real value
@@ -760,6 +944,20 @@ local driver = MatterDriver("balboa-spa-controller", {
     [capabilities.thermostatHeatingSetpoint.ID] = {
       [capabilities.thermostatHeatingSetpoint.commands.setHeatingSetpoint.NAME] = set_heating_setpoint,
     },
+    [capabilities.momentary.ID] = {
+      [capabilities.momentary.commands.push.NAME] = function(driver, device, cmd)
+        for role, t in pairs(MOMENTARY) do
+          if t.comp == cmd.component then
+            local ep = get_map(device)[role]
+            if ep then
+              log.info("[balboa] " .. role .. " pressed")
+              device:send(OnOff.server.commands.On(device, ep))
+            end
+            return
+          end
+        end
+      end,
+    },
     [capabilities.refresh.ID] = {
       [capabilities.refresh.commands.refresh.NAME] = handle_refresh,
     },
@@ -770,6 +968,7 @@ local driver = MatterDriver("balboa-spa-controller", {
     capabilities.thermostatOperatingState,
     capabilities.mode,
     capabilities.switch,
+    capabilities.momentary,
     capabilities.refresh,
   },
 })
