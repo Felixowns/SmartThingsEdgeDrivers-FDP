@@ -21,6 +21,7 @@ local MatterDriver = require "st.matter.driver"
 local log          = require "log"
 
 local AirQuality = clusters.AirQuality
+local Identify   = clusters.Identify
 local TempMeas   = clusters.TemperatureMeasurement
 local Humidity   = clusters.RelativeHumidityMeasurement
 local Pm25       = clusters.Pm25ConcentrationMeasurement
@@ -158,6 +159,27 @@ local function handle_refresh(driver, device, cmd)
   send_all(device, "read")
 end
 
+-- Restarts the board into its Wi-Fi update mode. The firmware listens for this Identify effect.
+local function start_wireless_update(device)
+  local endpoint = device:get_endpoints(Identify.ID)[1]
+  if endpoint == nil then
+    log.warn(TAG .. "wireless update not sent: the device has no Identify cluster")
+    return
+  end
+  log.info(TAG .. "asking the board to restart into wireless update mode")
+  device:send(Identify.server.commands.TriggerEffect(device, endpoint,
+    Identify.types.EffectIdentifierEnum.CHANNEL_CHANGE, Identify.types.EffectVariantEnum.DEFAULT))
+end
+
+-- Fires only when the setting is seen going from "idle" to "start". An unknown old value (install,
+-- driver switch, profile update) never counts, and init doesn't look at the setting at all.
+local function device_info_changed(driver, device, event, args)
+  local old = ((args.old_st_store or {}).preferences or {}).wirelessUpdate
+  if old == "idle" and device.preferences.wirelessUpdate == "start" then
+    start_wireless_update(device)
+  end
+end
+
 ----------------------------------------------------------------------
 -- driver
 ----------------------------------------------------------------------
@@ -172,6 +194,7 @@ end
 local driver = MatterDriver("airqino-air-quality", {
   lifecycle_handlers = {
     init = device_init,
+    infoChanged = device_info_changed,
   },
   matter_handlers = {
     attr = {

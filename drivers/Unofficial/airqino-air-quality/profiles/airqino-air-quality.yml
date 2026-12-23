@@ -33,3 +33,13 @@ preferences:
     explicit: true
   - preferenceId: humidityOffset
     explicit: true
+  - name: wirelessUpdate
+    title: Wireless firmware update
+    description: Choose Start to restart the board into update mode. The sensor goes offline for a few minutes. Set it back to Idle before the next update.
+    required: false
+    preferenceType: enumeration
+    definition:
+      options:
+        idle: Idle
+        start: Start update mode
+      default: idle
