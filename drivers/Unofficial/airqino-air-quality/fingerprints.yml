@@ -1,0 +1,11 @@
+# The Arduino ESP32 Matter library gives every sketch the same test VID/PID (0xFFF1 / 0x8000),
+# so matching on it would also grab the Balboa and Friedrich bridges. Match the device type instead.
+#
+# The stock Matter Sensor driver matches this device type too. If the hub picks that one, open the
+# device in the app, tap ⋮ -> Driver and choose "AirQino Air Quality".
+matterGeneric:
+  - id: "airqino/air-quality-sensor"
+    deviceLabel: AirQino Air Quality
+    deviceTypes:
+      - id: 0x002C   # Air Quality Sensor
+    deviceProfileName: airqino-air-quality

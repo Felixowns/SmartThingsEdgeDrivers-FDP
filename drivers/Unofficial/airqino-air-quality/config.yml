@@ -1,0 +1,6 @@
+name: 'AirQino Air Quality'
+packageKey: 'airqino-air-quality'
+permissions:
+  matter: {}
+description: "AirQino air quality station (via ESP32-C6 Matter over Thread bridge): PM2.5, PM10, temperature, humidity and gases"
+vendorSupportInformation: "https://support.smartthings.com"
