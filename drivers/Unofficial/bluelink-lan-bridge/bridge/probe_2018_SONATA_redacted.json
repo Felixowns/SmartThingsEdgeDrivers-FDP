@@ -1,0 +1,779 @@
+{
+  "probed_at": "2026-11-10T21:44:21.591446",
+  "region": "usa",
+  "brand": "hyundai",
+  "forced": false,
+  "api_class": "HyundaiBlueLinkApiUSA",
+  "library_fields": {
+    "id": "***",
+    "name": "2018 SONATA",
+    "model": "SONATA",
+    "registration_date": "20171126",
+    "year": null,
+    "VIN": "***",
+    "key": null,
+    "ccu_ccs2_protocol_support": null,
+    "generation": 2,
+    "enabled": true,
+    "supports": {
+      "window_control": false,
+      "valet_mode": false,
+      "svm": true,
+      "mqtt_push": null,
+      "hvac_close_remote": null,
+      "media_close_remote": null,
+      "ota_progress": null,
+      "schedule_update": null
+    },
+    "total_driving_range": null,
+    "total_driving_range_unit": null,
+    "odometer": 59649.0,
+    "odometer_unit": "mi",
+    "geocode_address": null,
+    "geocode_name": null,
+    "geocode_latitude": null,
+    "geocode_longitude": null,
+    "car_battery_percentage": 61,
+    "engine_is_running": false,
+    "last_updated_at": "2026-11-10T21:42:51-05:00",
+    "last_scanned_at": "2026-11-11T02:43:47.046381+00:00",
+    "timezone": "UTC",
+    "dtc_count": null,
+    "dtc_descriptions": null,
+    "maintenance_report_last_id": null,
+    "maintenance_report_date": null,
+    "maintenance_report_odometer": null,
+    "maintenance_report_odometer_unit": null,
+    "maintenance_report_systems": null,
+    "smart_key_battery_warning_is_on": null,
+    "washer_fluid_warning_is_on": null,
+    "brake_fluid_warning_is_on": null,
+    "outside_temperature": null,
+    "outside_temperature_unit": null,
+    "air_temperature": 62.0,
+    "air_temperature_unit": "\u00b0F",
+    "air_control_is_on": false,
+    "defrost_is_on": false,
+    "steering_wheel_heater_is_on": 0,
+    "back_window_heater_is_on": 0,
+    "side_mirror_heater_is_on": null,
+    "front_left_seat_status": null,
+    "front_right_seat_status": null,
+    "rear_left_seat_status": null,
+    "rear_right_seat_status": null,
+    "is_locked": true,
+    "front_left_door_is_locked": null,
+    "front_right_door_is_locked": null,
+    "back_left_door_is_locked": null,
+    "back_right_door_is_locked": null,
+    "front_left_door_is_open": 0,
+    "front_right_door_is_open": 0,
+    "back_left_door_is_open": 0,
+    "back_right_door_is_open": 0,
+    "trunk_is_open": false,
+    "hood_is_open": false,
+    "front_left_window_is_open": null,
+    "front_right_window_is_open": null,
+    "back_left_window_is_open": null,
+    "back_right_window_is_open": null,
+    "sunroof_is_open": null,
+    "valet_mode_active": null,
+    "software_version": null,
+    "ota_update_available": null,
+    "ota_checked": false,
+    "valet_failed": false,
+    "mqtt_vehicle_id": null,
+    "hu_client_id": null,
+    "tire_pressure_all_warning_is_on": false,
+    "tire_pressure_rear_left_warning_is_on": false,
+    "tire_pressure_front_left_warning_is_on": false,
+    "tire_pressure_front_right_warning_is_on": false,
+    "tire_pressure_rear_right_warning_is_on": false,
+    "tire_pressure_front_left": null,
+    "tire_pressure_front_right": null,
+    "tire_pressure_rear_left": null,
+    "tire_pressure_rear_right": null,
+    "tire_pressure_unit": null,
+    "drive_mode": null,
+    "oil_level_warning_is_on": null,
+    "battery_auxiliary_fail_warning_is_on": null,
+    "next_service_distance": null,
+    "next_service_distance_unit": null,
+    "last_service_distance": null,
+    "last_service_distance_unit": null,
+    "location_latitude": "***",
+    "location_longitude": "***",
+    "location_last_set_time": "2026-11-10T21:42:32-05:00",
+    "location_fetch_attempted": false,
+    "ev_charge_port_door_is_open": null,
+    "ev_charging_power": null,
+    "ev_charge_limits_dc": null,
+    "ev_charge_limits_ac": null,
+    "ev_charging_current": null,
+    "ev_v2l_discharge_limit": null,
+    "ev_v2l_discharge_remain_time": null,
+    "ev_v2l_discharge_dte": null,
+    "ev_v2l_mode": null,
+    "ev_v2l_status": null,
+    "ev_v2x_status": null,
+    "total_power_consumed": null,
+    "total_power_regenerated": null,
+    "power_consumption_30d": null,
+    "daily_stats": [],
+    "accessory_on": null,
+    "ign3": null,
+    "remote_ignition": null,
+    "transmission_condition": null,
+    "gear_position": null,
+    "sleep_mode_check": null,
+    "auto_cut_battery_prewarning_on": null,
+    "ev_charge_complete_alarm_before_10min": null,
+    "ev_charge_complete_alarm_before_20min": null,
+    "ev_charge_complete_alarm_before_30min": null,
+    "ev_charge_complete_alarm_off": null,
+    "ev_charge_expected_start_time": null,
+    "ev_charge_expected_end_time": null,
+    "average_fuel_economy_accumulated": null,
+    "average_fuel_economy_drive": null,
+    "average_fuel_economy_after_refuel": null,
+    "average_fuel_economy_unit": null,
+    "headlamp_status": null,
+    "headlamp_left_low": null,
+    "headlamp_right_low": null,
+    "headlamp_left_high": null,
+    "headlamp_right_high": null,
+    "headlamp_left_bifunc": null,
+    "headlamp_right_bifunc": null,
+    "stop_lamp_left": null,
+    "stop_lamp_right": null,
+    "turn_signal_left_front": null,
+    "turn_signal_right_front": null,
+    "turn_signal_left_rear": null,
+    "turn_signal_right_rear": null,
+    "hazard_lights_on": null,
+    "windshield_front_heater_is_on": null,
+    "air_cleaning_is_on": null,
+    "steering_wheel_heat_step": null,
+    "month_trip_info": null,
+    "day_trip_info": null,
+    "ev_battery_percentage": null,
+    "ev_battery_pack_voltage": null,
+    "ev_battery_chiller_rpm": null,
+    "ev_battery_heating_state": null,
+    "ev_battery_water_temperature": null,
+    "ev_battery_water_temperature_unit": null,
+    "ev_battery_temperature_min": null,
+    "ev_battery_temperature_min_unit": null,
+    "ev_battery_temperature_max": null,
+    "ev_battery_temperature_max_unit": null,
+    "ev_battery_winter_mode": null,
+    "ev_battery_soh_percentage": null,
+    "ev_battery_remain": null,
+    "ev_battery_capacity": null,
+    "ev_battery_is_charging": null,
+    "ev_battery_is_plugged_in": null,
+    "ev_connector_fastening_state": null,
+    "ev_connector_lock_state": null,
+    "ev_driving_range": null,
+    "ev_driving_range_unit": null,
+    "ev_estimated_current_charge_duration": null,
+    "ev_estimated_current_charge_duration_unit": "m",
+    "ev_estimated_fast_charge_duration": null,
+    "ev_estimated_fast_charge_duration_unit": "m",
+    "ev_estimated_portable_charge_duration": null,
+    "ev_estimated_portable_charge_duration_unit": "m",
+    "ev_battery_precondition_enabled": null,
+    "ev_estimated_station_charge_duration": null,
+    "ev_estimated_station_charge_duration_unit": "m",
+    "ev_target_range_charge_AC": null,
+    "ev_target_range_charge_AC_unit": null,
+    "ev_target_range_charge_DC": null,
+    "ev_target_range_charge_DC_unit": null,
+    "ev_power_consumption_battery_cooling": null,
+    "ev_power_consumption_battery_heater": null,
+    "ev_power_consumption_air_conditioning": null,
+    "ev_first_departure_enabled": null,
+    "ev_second_departure_enabled": null,
+    "ev_first_departure_days": null,
+    "ev_second_departure_days": null,
+    "ev_first_departure_time": null,
+    "ev_second_departure_time": null,
+    "ev_first_departure_climate_enabled": null,
+    "ev_second_departure_climate_enabled": null,
+    "ev_first_departure_climate_temperature": null,
+    "ev_first_departure_climate_temperature_unit": null,
+    "ev_second_departure_climate_temperature": null,
+    "ev_second_departure_climate_temperature_unit": null,
+    "ev_first_departure_climate_defrost": null,
+    "ev_second_departure_climate_defrost": null,
+    "ev_off_peak_start_time": null,
+    "ev_off_peak_end_time": null,
+    "ev_off_peak_charge_only_enabled": null,
+    "ev_schedule_charge_enabled": null,
+    "fuel_driving_range": 167.0,
+    "fuel_driving_range_unit": "mi",
+    "fuel_level": null,
+    "fuel_level_is_low": false,
+    "engine_type": "ICE (ICE)"
+  },
+  "bridge_state": {
+    "name": "2018 SONATA",
+    "model": "SONATA",
+    "year": 2018,
+    "vin": "***",
+    "brand": "Hyundai",
+    "engine_type": "ice",
+    "last_updated": "2026-11-11T02:42:51+00:00",
+    "locked": true,
+    "engine_running": false,
+    "climate": {
+      "on": false,
+      "defrost": false,
+      "steering_wheel_heater": false,
+      "rear_window_heater": false
+    },
+    "doors": {
+      "front_left": false,
+      "front_right": false,
+      "rear_left": false,
+      "rear_right": false
+    },
+    "trunk_open": false,
+    "hood_open": false,
+    "fuel_range": {
+      "value": 167.0,
+      "unit": "mi"
+    },
+    "odometer": {
+      "value": 59649.0,
+      "unit": "mi"
+    },
+    "aux_battery": 61.0,
+    "warnings": {
+      "tire_all": false,
+      "tire_front_left": false,
+      "tire_front_right": false,
+      "tire_rear_left": false,
+      "tire_rear_right": false,
+      "fuel": false
+    },
+    "location": {
+      "lat": "***",
+      "lon": "***",
+      "updated": "2026-11-11T02:42:32+00:00"
+    },
+    "trim": "2.0T LIMITED",
+    "color": "White",
+    "image": "https://owners.hyundaiusa.com/content/dam/hyundai/us/myhyundai/image/2018/sonata/2.0t-limited/exterior/base/quartz-white-pearl/Dashboard-01.png"
+  },
+  "raw_api_data": {
+    "vehicleDetails": {
+      "svrStatus": "NONE",
+      "dynamicBurgerMenu": "https://owners.hyundaiusa.com/content/dam/hyundai/us/myhyundai/image/2018/sonata/2.0t-limited/exterior/base/quartz-white-pearl/Dashboard-01.png/jcr:content/renditions/cq5dam.thumbnail.105.68.png",
+      "remoteStartWakeupDays": "four",
+      "enrollmentDate": "20171126",
+      "svdDay": "25",
+      "trim": "2.0T LIMITED",
+      "modelCode": "SONATA",
+      "ubiCapabilityInd": "B",
+      "vin": "***",
+      "enrollmentId": "***",
+      "sideMirrorHeatCapable": "YES",
+      "ownersuccession": "1",
+      "odometer": "59649",
+      "nickName": "2018 SONATA",
+      "defaultBurgerMenu": "https://owners.hyundaiusa.com/content/dam/hyundai/us/myhyundai/image/2018/sonata/2.0t-limited/exterior/base/default/Dashboard-01.png/jcr:content/renditions/cq5dam.thumbnail.105.68.png",
+      "evStatus": "N",
+      "modelYear": "2018",
+      "steeringWheelHeatCapable": "YES",
+      "defaultDashboard": "https://owners.hyundaiusa.com/content/dam/hyundai/us/myhyundai/image/2018/sonata/2.0t-limited/exterior/base/default/Dashboard-01.png",
+      "vehicleGeneration": "2",
+      "starttype": "BUTTON",
+      "silhouette": "https://owners.hyundaiusa.com/content/dam/hyundai/us/myhyundai/image/sedan/Dashboard-01.svg",
+      "sapColorCode": "W8",
+      "bluelinkEnabled": true,
+      "odometerUpdateDate": "20261110151153",
+      "fatcAvailable": "Y",
+      "color": "WHITE",
+      "locationAccessInfo": "1",
+      "maintSyncCapable": "NO",
+      "brandIndicator": "H",
+      "deviceStatus": "ENROLLED",
+      "setOffPeak": "0",
+      "mapProvider": "HERE",
+      "generalBurgerMenu": "https://owners.hyundaiusa.com/content/dam/hyundai/us/myhyundai/image/2018/sonata/general/exterior/base/default/Dashboard-01.png/jcr:content/renditions/cq5dam.thumbnail.105.68.png",
+      "interiorColor": "CT",
+      "accessoryCode": "AVN 5.0",
+      "nadid": "***",
+      "mit": "6000",
+      "regid": "***",
+      "blueLink": "Y",
+      "waypointInd": "NO",
+      "billingInd": "YEARLY",
+      "activationSkipReasonFlag": "N",
+      "dynamicDashboard": "https://owners.hyundaiusa.com/content/dam/hyundai/us/myhyundai/image/2018/sonata/2.0t-limited/exterior/base/quartz-white-pearl/Dashboard-01.png",
+      "imat": "6000",
+      "additionalVehicleDetails": {
+        "temperatureRange": "false",
+        "enableNTCModule": "Y",
+        "tmuSleepMode": "No",
+        "enableHCAModule": "Y",
+        "mapOtaPackage": "N",
+        "icpParking": 0,
+        "remoteLockConsentForRemoteStart": "No",
+        "fodEligibilityInd": 0,
+        "calendarVehicleSyncEnable": "No",
+        "vehicleModemType": "4G (LFFL.USA.SOP.V140.250507.STD_H)",
+        "icpAACapable": "N",
+        "fodProductId": "",
+        "icpDriveThru": 0,
+        "dkType": "",
+        "battDrainFunctOnOff": "N",
+        "enableRoadSideAssitanceAAAModule": "Y",
+        "vssxSupport": "0",
+        "idleSpeedinValetAlert": "N",
+        "evAlarmOptionInfo": "No",
+        "newActivationSupport": "N",
+        "myqGarageDoorServiceCapable": 0,
+        "mapOtaAccepted": "N",
+        "v2LRemainTimeOption": "N",
+        "dkCapable": "N",
+        "mqttCapable": "N",
+        "combinedHeatSettingsEnable": "Y",
+        "chargePortDoorOption": "N",
+        "icpChargingStation": 0,
+        "guidancePackage": "Y",
+        "hyundaiHome": "N",
+        "wifiHotspotCapable": "N",
+        "userProfileAvailable": "N",
+        "tmuSleepInMin": ".799999999999999999999999999999999999998",
+        "v2LOption": "N",
+        "dkEnrolled": "N",
+        "icpAvntCapable": "N",
+        "v2GOption": "N",
+        "icpFuelStation": 0,
+        "remoteLockConsentForRemoteStartCapable": "No",
+        "alexaIntegrationCapable": "N",
+        "msCapableOption": "N",
+        "nacsEligibleInd": "No",
+        "icpCPCapable": "N",
+        "enableValetActivate": "Y",
+        "frunkOption": "N",
+        "energyConsoleCapable": "No",
+        "cpoVehicle": "No"
+      },
+      "transmissiontype": "AUTO",
+      "bluelinkEnrolled": true,
+      "setChargeSchedule": "0",
+      "rearWindowHeatCapable": "YES",
+      "preferredDealerCode": "***",
+      "hmaModel": "LF",
+      "series": "SONATA",
+      "enrollmentStatus": "ACTIVE",
+      "generalDashboard": "https://owners.hyundaiusa.com/content/dam/hyundai/us/myhyundai/image/2018/sonata/general/exterior/base/default/Dashboard-01.png",
+      "userprofilestatus": "NA"
+    },
+    "vehicleStatus": {
+      "dateTime": "20261111024251",
+      "acc": false,
+      "defrostStatus": "false",
+      "transCond": true,
+      "doorLockStatus": "true",
+      "doorOpen": {
+        "frontRight": 0,
+        "frontLeft": 0,
+        "backLeft": 0,
+        "backRight": 0
+      },
+      "battery": {
+        "batSoc": 61,
+        "sjbDeliveryMode": 0
+      },
+      "vehicleLocation": {
+        "head": 178,
+        "coord": {
+          "alt": 65.0,
+          "lon": "***",
+          "type": 0,
+          "lat": "***"
+        },
+        "accuracy": {
+          "pdop": 10,
+          "hdop": 6
+        },
+        "time": "2026-11-11T02:42:32Z",
+        "speed": {
+          "unit": 1,
+          "value": 0
+        }
+      },
+      "ign3": false,
+      "ignitionStatus": "false",
+      "lowFuelLight": false,
+      "sideBackWindowHeat": 0,
+      "dte": {
+        "unit": 3,
+        "value": 167.0
+      },
+      "engine": false,
+      "hoodOpen": false,
+      "airConditionStatus": "false",
+      "steerWheelHeat": 0,
+      "trunkOpen": false,
+      "doorLock": true,
+      "airCtrlOn": false,
+      "airTemp": {
+        "unit": 0,
+        "hvacTempType": 0,
+        "value": "LO"
+      },
+      "sleepModeCheck": false,
+      "defrost": false,
+      "tirePressureLamp": {
+        "tirePressureWarningLampRearLeft": 0,
+        "tirePressureWarningLampFrontLeft": 0,
+        "tirePressureWarningLampFrontRight": 0,
+        "tirePressureWarningLampAll": 0,
+        "tirePressureWarningLampRearRight": 0
+      },
+      "trunkOpenStatus": "false"
+    },
+    "evTripDetails": {}
+  },
+  "extras": {
+    "web": {
+      "_login_response_fields": [
+        "access_token",
+        "expires_in",
+        "refresh_token",
+        "username"
+      ],
+      "_token_candidates": [
+        "access_token"
+      ],
+      "_csrf_token_obtained": false,
+      "VehicleHealthServlet:MVHR_Date": {
+        "method": "POST",
+        "status": 200,
+        "ok": false,
+        "body": {
+          "E_IFRESULT": "E:Failure",
+          "E_IFFAILMSG": "",
+          "RESPONSE_STRING": {
+            "errorSubCode": "IDM_400",
+            "systemName": "IDM",
+            "functionName": "getSignalHistory",
+            "errorSubMessage": "IDM getSignalHistory service failed while performing the operation CheckToken",
+            "errorMessage": "Token client ID is different than request client ID",
+            "errorCode": 400,
+            "serviceName": "CheckToken"
+          }
+        },
+        "attempts": [
+          {
+            "method": "GET",
+            "status": 200,
+            "error": null
+          },
+          {
+            "method": "POST",
+            "status": 200,
+            "error": null
+          }
+        ],
+        "hint": "",
+        "token_used": "***"
+      },
+      "VehicleHealthServlet:vehicleHealthServices": {
+        "method": "POST",
+        "status": 200,
+        "ok": false,
+        "body": {
+          "E_IFRESULT": "E:Failure",
+          "E_IFFAILMSG": "",
+          "RESPONSE_STRING": {
+            "errorSubCode": "IDM_400",
+            "systemName": "IDM",
+            "functionName": "getActiveDTCCustomerReport",
+            "errorSubMessage": "IDM getActiveDTCCustomerReport service failed while performing the operation CheckToken",
+            "errorMessage": "Token client ID is different than request client ID",
+            "errorCode": 400,
+            "serviceName": "CheckToken"
+          }
+        },
+        "attempts": [
+          {
+            "method": "GET",
+            "status": 200,
+            "error": null
+          },
+          {
+            "method": "POST",
+            "status": 200,
+            "error": null
+          }
+        ],
+        "hint": "",
+        "token_used": "***"
+      },
+      "VehicleHealthServlet:maintanance": {
+        "method": "POST",
+        "status": 200,
+        "ok": false,
+        "body": {
+          "E_IFRESULT": "E:Failure",
+          "E_IFFAILMSG": "",
+          "RESPONSE_STRING": {
+            "errorSubCode": "IDM_400",
+            "systemName": "IDM",
+            "functionName": "getRecallAndMaintenanceNotifications",
+            "errorSubMessage": "IDM getRecallAndMaintenanceNotifications service failed while performing the operation CheckToken",
+            "errorMessage": "Token client ID is different than request client ID",
+            "errorCode": 400,
+            "serviceName": "CheckToken"
+          }
+        },
+        "attempts": [
+          {
+            "method": "GET",
+            "status": 200,
+            "error": null
+          },
+          {
+            "method": "POST",
+            "status": 200,
+            "error": null
+          }
+        ],
+        "hint": "",
+        "token_used": "***"
+      },
+      "VehicleHealthServlet:getRecMaintenanceTimeline": {
+        "method": "POST",
+        "status": 200,
+        "ok": false,
+        "body": {
+          "E_IFRESULT": "E:Failure",
+          "E_IFFAILMSG": "",
+          "RESPONSE_STRING": {
+            "errorSubCode": "IDM_400",
+            "systemName": "IDM",
+            "functionName": "readUserService",
+            "errorSubMessage": "IDM readUserService service failed while performing the operation CheckToken",
+            "errorMessage": "Token client ID is different than request client ID",
+            "errorCode": 400,
+            "serviceName": "CheckToken"
+          }
+        },
+        "attempts": [
+          {
+            "method": "GET",
+            "status": 200,
+            "error": null
+          },
+          {
+            "method": "POST",
+            "status": 200,
+            "error": null
+          }
+        ],
+        "hint": "",
+        "token_used": "***"
+      },
+      "alertAction:getAlertStatus": {
+        "method": "POST",
+        "status": 200,
+        "ok": false,
+        "body": {
+          "E_IFRESULT": "E:Failure",
+          "E_IFFAILMSG": "",
+          "RESPONSE_STRING": {
+            "errorSubCode": "IDM_400",
+            "systemName": "IDM",
+            "functionName": "getAlertStatus",
+            "errorSubMessage": "IDM getAlertStatus service failed while performing the operation CheckToken",
+            "errorMessage": "Token client ID is different than request client ID",
+            "errorCode": 400,
+            "serviceName": "CheckToken"
+          }
+        },
+        "attempts": [
+          {
+            "method": "GET",
+            "status": 405,
+            "error": null
+          },
+          {
+            "method": "POST",
+            "status": 200,
+            "error": null
+          }
+        ],
+        "hint": "Error| DAE Hyundai window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'UA-149750605-1'); --> { window.SummaryComponentReference.loadAngularFunction(); }); } if(OOEurl == pageooe){ window.angularComponentReference.zone.run(()=",
+        "token_used": "***"
+      },
+      "alertAction:getSpeedAlert": {
+        "method": "POST",
+        "status": 200,
+        "ok": false,
+        "body": {
+          "E_IFRESULT": "E:Failure",
+          "E_IFFAILMSG": "",
+          "RESPONSE_STRING": {
+            "errorSubCode": "IDM_400",
+            "systemName": "IDM",
+            "functionName": "getSpeedAlertProfile",
+            "errorSubMessage": "IDM getSpeedAlertProfile service failed while performing the operation CheckToken",
+            "errorMessage": "Token client ID is different than request client ID",
+            "errorCode": 400,
+            "serviceName": "CheckToken"
+          }
+        },
+        "attempts": [
+          {
+            "method": "GET",
+            "status": 405,
+            "error": null
+          },
+          {
+            "method": "POST",
+            "status": 200,
+            "error": null
+          }
+        ],
+        "hint": "Error| DAE Hyundai window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'UA-149750605-1'); --> { window.SummaryComponentReference.loadAngularFunction(); }); } if(OOEurl == pageooe){ window.angularComponentReference.zone.run(()=",
+        "token_used": "***"
+      },
+      "alertAction:getValetAlert": {
+        "method": "POST",
+        "status": 200,
+        "ok": false,
+        "body": {
+          "E_IFRESULT": "E:Failure",
+          "E_IFFAILMSG": "",
+          "RESPONSE_STRING": {
+            "errorSubCode": "IDM_400",
+            "systemName": "IDM",
+            "functionName": "getValetProfile",
+            "errorSubMessage": "IDM getValetProfile service failed while performing the operation CheckToken",
+            "errorMessage": "Token client ID is different than request client ID",
+            "errorCode": 400,
+            "serviceName": "CheckToken"
+          }
+        },
+        "attempts": [
+          {
+            "method": "GET",
+            "status": 405,
+            "error": null
+          },
+          {
+            "method": "POST",
+            "status": 200,
+            "error": null
+          }
+        ],
+        "hint": "Error| DAE Hyundai window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'UA-149750605-1'); --> { window.SummaryComponentReference.loadAngularFunction(); }); } if(OOEurl == pageooe){ window.angularComponentReference.zone.run(()=",
+        "token_used": "***"
+      },
+      "alertAction:getCurfewAlert": {
+        "method": "POST",
+        "status": 200,
+        "ok": false,
+        "body": "",
+        "attempts": [
+          {
+            "method": "GET",
+            "status": 405,
+            "error": null
+          },
+          {
+            "method": "POST",
+            "status": 200,
+            "error": null
+          }
+        ],
+        "hint": "Error| DAE Hyundai window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'UA-149750605-1'); --> { window.SummaryComponentReference.loadAngularFunction(); }); } if(OOEurl == pageooe){ window.angularComponentReference.zone.run(()=",
+        "token_used": "***"
+      },
+      "alertAction:getGeoFenceAlert": {
+        "method": "POST",
+        "status": 200,
+        "ok": false,
+        "body": "null",
+        "attempts": [
+          {
+            "method": "GET",
+            "status": 405,
+            "error": null
+          },
+          {
+            "method": "POST",
+            "status": 200,
+            "error": null
+          }
+        ],
+        "hint": "Error| DAE Hyundai window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'UA-149750605-1'); --> { window.SummaryComponentReference.loadAngularFunction(); }); } if(OOEurl == pageooe){ window.angularComponentReference.zone.run(()=",
+        "token_used": "***"
+      },
+      "usagestats:getUsageStats": {
+        "method": "POST",
+        "status": 200,
+        "ok": true,
+        "body": {
+          "E_IFRESULT": "Z:Success",
+          "E_IFFAILMSG": "",
+          "RESPONSE_STRING": {
+            "OUT_DATA": {
+              "APPLICABLEFEATURES": [
+                {
+                  "FEATUREID": "6",
+                  "FEATURENAME": "HORN AND LIGHTS"
+                },
+                {
+                  "FEATUREID": "7",
+                  "FEATURENAME": "LIGHTS ONLY"
+                },
+                {
+                  "FEATUREID": "8",
+                  "FEATURENAME": "REMOTE START"
+                },
+                {
+                  "FEATUREID": "9",
+                  "FEATURENAME": "DOOR LOCK"
+                },
+                {
+                  "FEATUREID": "23",
+                  "FEATURENAME": "SEND TO CAR POI"
+                },
+                {
+                  "FEATUREID": "49",
+                  "FEATURENAME": "DOOR UNLOCK"
+                }
+              ],
+              "RESPONSETYPE": "0",
+              "RESPONSECODE": "1000",
+              "RESPONSESTATUS": "RESPONSE_CODE_SUCCESS",
+              "RESPONSEMESSAGE": null
+            }
+          }
+        },
+        "attempts": [
+          {
+            "method": "GET",
+            "status": 405,
+            "error": null
+          },
+          {
+            "method": "POST",
+            "status": 200,
+            "error": null
+          }
+        ],
+        "hint": null,
+        "token_used": "***"
+      },
+      "_working_token": "***"
+    }
+  }
+}

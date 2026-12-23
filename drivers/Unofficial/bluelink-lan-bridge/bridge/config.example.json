@@ -1,0 +1,16 @@
+{
+  "username": "you@example.com",
+  "password": "your-bluelink-password",
+  "pin": "1234",
+  "region": "usa",
+  "brand": "hyundai",
+  "port": 8081,
+  "api_key": "",
+  "poll_minutes": 5,
+  "force_refresh_hours": 0,
+  "min_force_refresh_minutes": 15,
+  "geocode": false,
+  "language": "en",
+  "exclude_vins": [],
+  "log_level": "INFO"
+}

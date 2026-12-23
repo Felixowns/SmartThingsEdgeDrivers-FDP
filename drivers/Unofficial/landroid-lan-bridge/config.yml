@@ -1,0 +1,6 @@
+name: 'Landroid LAN Bridge'
+packageKey: 'landroid-lan-bridge'
+description: 'Worx Landroid, Kress, LandXcape and Ferrex robot mowers via a local bridge (Positec cloud MQTT)'
+permissions:
+  lan: {}
+  discovery: {}

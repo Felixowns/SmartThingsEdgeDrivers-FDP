@@ -1,0 +1,95 @@
+name: landroid-mower
+components:
+- id: main
+  label: Mower
+  capabilities:
+  - id: worldinside12377.mowerStatus
+    version: 1
+  - id: switch
+    version: 1
+  - id: battery
+    version: 1
+  - id: temperatureMeasurement
+    version: 1
+  - id: signalStrength
+    version: 1
+  - id: refresh
+    version: 1
+  categories:
+  - name: RobotCleaner
+- id: pause
+  label: Pause
+  capabilities:
+  - id: momentary
+    version: 1
+  categories:
+  - name: Others
+- id: edgeCut
+  label: Edge cut
+  capabilities:
+  - id: momentary
+    version: 1
+  categories:
+  - name: Others
+- id: safeHome
+  label: Go home (blades off)
+  capabilities:
+  - id: momentary
+    version: 1
+  categories:
+  - name: Others
+- id: partyMode
+  label: Party mode (schedule paused)
+  capabilities:
+  - id: switch
+    version: 1
+  categories:
+  - name: Switch
+- id: mowerLock
+  label: Lock
+  capabilities:
+  - id: lock
+    version: 1
+  categories:
+  - name: Others
+- id: rain
+  label: Rain sensor
+  capabilities:
+  - id: waterSensor
+    version: 1
+  categories:
+  - name: LeakSensor
+preferences:
+- name: bridgeIp
+  title: Bridge IP address
+  description: Phone/PC running landroid_bridge.py
+  required: false
+  preferenceType: string
+  definition:
+    stringType: text
+    default: 192.168.1.17
+- name: bridgePort
+  title: Bridge port
+  required: false
+  preferenceType: integer
+  definition:
+    minimum: 1
+    maximum: 65535
+    default: 8082
+- name: bridgeKey
+  title: Bridge API key
+  description: Same as api_key in config.json (blank if unused)
+  required: false
+  preferenceType: string
+  definition:
+    stringType: password
+    default: ''
+- name: rainDelay
+  title: Rain delay (minutes)
+  description: Wait after the rain sensor dries. Sent to the mower when you change it.
+  required: false
+  preferenceType: integer
+  definition:
+    minimum: 0
+    maximum: 750
+    default: 0

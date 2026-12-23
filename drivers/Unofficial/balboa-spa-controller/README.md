@@ -11,6 +11,14 @@ Edge driver for the ESP32-C6 Matter bridge on the Balboa BP7's Wi-Fi module (RS4
 | Spa status | Mode (read-only): Heating, Heat waiting, Idle, Priming, Startup cycle, Settings reset, Initializing, Hold, Test mode, Unknown | Mode Select EP 11 |
 | Circulation pump | Mode (read-only): Running / Off | Contact sensor EP 12 (true = running) |
 | Filter cycle | Mode (read-only): Off, Filter 1, Filter 2, Filter 1 + 2 | Mode Select EP 14 |
+| Filter 1 | Mode (read-only): the spa's schedule, e.g. "8:00 PM - 10:00 PM (2:00)", in the spa's 12/24 h format | Mode Select EP 15 (start) + 16 (duration), quarter hours |
+| Filter 2 | Switch (enabled) + Mode (read-only schedule, "Off - …" when disabled) | On/Off EP 17, Mode Select EP 18 + 19 |
+| Reminder | Mode (read-only): None, Clean filter, Check pH, Check sanitizer, Other message, Set time + Clear button (momentary) | Mode Select EP 20, On/Off EP 21 (press) |
+| Last fault | Mode (read-only): latest fault-log entry (may be days old) | Mode Select EP 22 |
+| GFCI test | Mode (read-only): Not reported / Passed / Failed | Mode Select EP 23 |
+| Hold / Soak | Switch = Hold (Standby; ends by itself) + Soak button (momentary) | On/Off EP 28, On/Off EP 29 (press) |
+| Reminders / 24-hour clock / M8 smart sampling | Switches | On/Off EP 24 / 25 / 27 |
+| Cleanup cycle | Mode: Off, 0:30 … 4:00 | Mode Select EP 26 |
 | Heat mode | Mode: Ready / Rest / Ready in rest | Shown from Mode Select EP 13 (the spa's own heat mode). Set via Thermostat SystemMode (Heat = Ready, Off = Rest). Ready in rest is display-only |
 | Pump 1 | Mode: Off / Low / High | Fan Control (FanMode 0/1/3) or Mode Select. A plain On/Off endpoint works too, as Off / High |
 | Pump 2–4 | Switch | On/Off |
@@ -60,3 +68,11 @@ Temperatures are reported in °F. The setpoint moves in 1 °F steps, limited to 
 ## Read-only status tiles
 
 Spa status, Circulation pump and Filter cycle use the standard Mode capability so they can have their own text lists without a custom capability. They look like dropdowns, but picking a value does nothing: the driver logs it and puts the tile back to the real value. Heat mode also shows Ready in rest (from EP 13), which can't be selected. Endpoints 11–14 were added after pairing, so the driver uses the fixed IDs (pin them in Settings if the firmware ever changes). The standard Operating state is limited to Heating / Idle; the other states are in Spa status.
+
+## Filter schedule (typed in Settings)
+
+Settings has four text fields: Filter 1 start, Filter 1 duration, Filter 2 start, Filter 2 duration.
+- Start: `8:00 PM`, `8pm`, `8:30p`, `20:00`, `2030`. Duration: `2:00`, `2`, `2.5`, `2h30`, `90m`, up to `24:00` (all day).
+- Rounded to the nearest 15 minutes (the spa's step). Only a field you change is sent; leave a field empty to keep the spa's value. Unreadable text is ignored and logged.
+- The Filter 1 / Filter 2 tiles show what the spa actually has, in its 12/24-hour format. SmartThings doesn't let a driver update Settings, so a change made at the panel shows on the tiles but not in Settings.
+- Endpoints 15–29 appear a few seconds after the ESP32 boots; the driver subscribes again 20 s after it starts.

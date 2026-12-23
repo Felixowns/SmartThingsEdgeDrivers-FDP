@@ -1,0 +1,6 @@
+name: 'Bluelink LAN Bridge'
+packageKey: 'bluelink-lan-bridge'
+description: 'Hyundai Bluelink, Kia Connect and Genesis vehicles via a local bridge (hyundai_kia_connect_api)'
+permissions:
+  lan: {}
+  discovery: {}

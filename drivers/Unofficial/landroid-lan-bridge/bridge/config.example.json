@@ -1,0 +1,11 @@
+{
+  "username": "you@example.com",
+  "password": "your-landroid-app-password",
+  "brand": "worx",
+  "port": 8082,
+  "api_key": "",
+  "rest_refresh_minutes": 30,
+  "min_poke_seconds": 60,
+  "exclude_serials": [],
+  "log_level": "INFO"
+}

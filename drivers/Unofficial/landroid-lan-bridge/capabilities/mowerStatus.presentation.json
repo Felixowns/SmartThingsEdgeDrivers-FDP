@@ -1,0 +1,607 @@
+{
+  "dashboard": {
+    "states": [
+      {
+        "label": "{{status.value}}",
+        "alternatives": [
+          {
+            "key": "home",
+            "value": "Home",
+            "type": "active"
+          },
+          {
+            "key": "charging",
+            "value": "Charging",
+            "type": "active"
+          },
+          {
+            "key": "mowing",
+            "value": "Mowing",
+            "type": "active"
+          },
+          {
+            "key": "goingHome",
+            "value": "Going home",
+            "type": "active"
+          },
+          {
+            "key": "paused",
+            "value": "Paused",
+            "type": "active"
+          },
+          {
+            "key": "idle",
+            "value": "Idle",
+            "type": "active"
+          },
+          {
+            "key": "startSequence",
+            "value": "Starting",
+            "type": "active"
+          },
+          {
+            "key": "leavingHome",
+            "value": "Leaving home",
+            "type": "active"
+          },
+          {
+            "key": "followingWire",
+            "value": "Following wire",
+            "type": "active"
+          },
+          {
+            "key": "searchingWire",
+            "value": "Searching wire",
+            "type": "active"
+          },
+          {
+            "key": "searchingHome",
+            "value": "Searching home",
+            "type": "active"
+          },
+          {
+            "key": "borderCut",
+            "value": "Edge cut",
+            "type": "active"
+          },
+          {
+            "key": "zoneSearch",
+            "value": "Searching zone",
+            "type": "active"
+          },
+          {
+            "key": "zoneTraining",
+            "value": "Zone training",
+            "type": "active"
+          },
+          {
+            "key": "lifted",
+            "value": "Lifted (recovering)",
+            "type": "active"
+          },
+          {
+            "key": "trapped",
+            "value": "Trapped (recovering)",
+            "type": "active"
+          },
+          {
+            "key": "bladeBlocked",
+            "value": "Blade blocked (recovering)",
+            "type": "active"
+          },
+          {
+            "key": "offLimitsEscape",
+            "value": "Leaving off-limits area",
+            "type": "active"
+          },
+          {
+            "key": "remoteControl",
+            "value": "Remote control",
+            "type": "active"
+          },
+          {
+            "key": "debug",
+            "value": "Debug",
+            "type": "active"
+          },
+          {
+            "key": "offline",
+            "value": "Offline",
+            "type": "active"
+          },
+          {
+            "key": "unknown",
+            "value": "Unknown",
+            "type": "active"
+          }
+        ]
+      }
+    ],
+    "actions": []
+  },
+  "detailView": [
+    {
+      "label": "Status",
+      "displayType": "state",
+      "state": {
+        "label": "{{status.value}}",
+        "alternatives": [
+          {
+            "key": "home",
+            "value": "Home",
+            "type": "active"
+          },
+          {
+            "key": "charging",
+            "value": "Charging",
+            "type": "active"
+          },
+          {
+            "key": "mowing",
+            "value": "Mowing",
+            "type": "active"
+          },
+          {
+            "key": "goingHome",
+            "value": "Going home",
+            "type": "active"
+          },
+          {
+            "key": "paused",
+            "value": "Paused",
+            "type": "active"
+          },
+          {
+            "key": "idle",
+            "value": "Idle",
+            "type": "active"
+          },
+          {
+            "key": "startSequence",
+            "value": "Starting",
+            "type": "active"
+          },
+          {
+            "key": "leavingHome",
+            "value": "Leaving home",
+            "type": "active"
+          },
+          {
+            "key": "followingWire",
+            "value": "Following wire",
+            "type": "active"
+          },
+          {
+            "key": "searchingWire",
+            "value": "Searching wire",
+            "type": "active"
+          },
+          {
+            "key": "searchingHome",
+            "value": "Searching home",
+            "type": "active"
+          },
+          {
+            "key": "borderCut",
+            "value": "Edge cut",
+            "type": "active"
+          },
+          {
+            "key": "zoneSearch",
+            "value": "Searching zone",
+            "type": "active"
+          },
+          {
+            "key": "zoneTraining",
+            "value": "Zone training",
+            "type": "active"
+          },
+          {
+            "key": "lifted",
+            "value": "Lifted (recovering)",
+            "type": "active"
+          },
+          {
+            "key": "trapped",
+            "value": "Trapped (recovering)",
+            "type": "active"
+          },
+          {
+            "key": "bladeBlocked",
+            "value": "Blade blocked (recovering)",
+            "type": "active"
+          },
+          {
+            "key": "offLimitsEscape",
+            "value": "Leaving off-limits area",
+            "type": "active"
+          },
+          {
+            "key": "remoteControl",
+            "value": "Remote control",
+            "type": "active"
+          },
+          {
+            "key": "debug",
+            "value": "Debug",
+            "type": "active"
+          },
+          {
+            "key": "offline",
+            "value": "Offline",
+            "type": "active"
+          },
+          {
+            "key": "unknown",
+            "value": "Unknown",
+            "type": "active"
+          }
+        ]
+      }
+    },
+    {
+      "label": "Error",
+      "displayType": "state",
+      "state": {
+        "label": "{{error.value}}",
+        "alternatives": [
+          {
+            "key": "none",
+            "value": "No error",
+            "type": "active"
+          },
+          {
+            "key": "trapped",
+            "value": "Trapped",
+            "type": "active"
+          },
+          {
+            "key": "lifted",
+            "value": "Lifted",
+            "type": "active"
+          },
+          {
+            "key": "wireMissing",
+            "value": "Wire missing",
+            "type": "active"
+          },
+          {
+            "key": "outsideWire",
+            "value": "Outside wire",
+            "type": "active"
+          },
+          {
+            "key": "rainDelay",
+            "value": "Rain delay",
+            "type": "active"
+          },
+          {
+            "key": "closeDoorToMow",
+            "value": "Close door to mow",
+            "type": "active"
+          },
+          {
+            "key": "closeDoorToGoHome",
+            "value": "Close door to go home",
+            "type": "active"
+          },
+          {
+            "key": "bladeMotorFault",
+            "value": "Blade motor blocked",
+            "type": "active"
+          },
+          {
+            "key": "wheelMotorFault",
+            "value": "Wheel motor blocked",
+            "type": "active"
+          },
+          {
+            "key": "trappedTimeout",
+            "value": "Trapped (timed out)",
+            "type": "active"
+          },
+          {
+            "key": "upsideDown",
+            "value": "Upside down",
+            "type": "active"
+          },
+          {
+            "key": "batteryLow",
+            "value": "Battery low",
+            "type": "active"
+          },
+          {
+            "key": "wireReversed",
+            "value": "Wire reversed",
+            "type": "active"
+          },
+          {
+            "key": "chargeError",
+            "value": "Charge error",
+            "type": "active"
+          },
+          {
+            "key": "homeFindTimeout",
+            "value": "Could not find home",
+            "type": "active"
+          },
+          {
+            "key": "locked",
+            "value": "Locked",
+            "type": "active"
+          },
+          {
+            "key": "batteryTempError",
+            "value": "Battery temperature",
+            "type": "active"
+          },
+          {
+            "key": "dummyModel",
+            "value": "Dummy model",
+            "type": "active"
+          },
+          {
+            "key": "batteryTrunkOpen",
+            "value": "Battery trunk open",
+            "type": "active"
+          },
+          {
+            "key": "wireSync",
+            "value": "Wire sync",
+            "type": "active"
+          },
+          {
+            "key": "unknown",
+            "value": "Unknown",
+            "type": "active"
+          }
+        ]
+      }
+    }
+  ],
+  "automation": {
+    "conditions": [
+      {
+        "label": "Status",
+        "displayType": "list",
+        "list": {
+          "alternatives": [
+            {
+              "key": "home",
+              "value": "Home",
+              "type": "active"
+            },
+            {
+              "key": "charging",
+              "value": "Charging",
+              "type": "active"
+            },
+            {
+              "key": "mowing",
+              "value": "Mowing",
+              "type": "active"
+            },
+            {
+              "key": "goingHome",
+              "value": "Going home",
+              "type": "active"
+            },
+            {
+              "key": "paused",
+              "value": "Paused",
+              "type": "active"
+            },
+            {
+              "key": "idle",
+              "value": "Idle",
+              "type": "active"
+            },
+            {
+              "key": "startSequence",
+              "value": "Starting",
+              "type": "active"
+            },
+            {
+              "key": "leavingHome",
+              "value": "Leaving home",
+              "type": "active"
+            },
+            {
+              "key": "followingWire",
+              "value": "Following wire",
+              "type": "active"
+            },
+            {
+              "key": "searchingWire",
+              "value": "Searching wire",
+              "type": "active"
+            },
+            {
+              "key": "searchingHome",
+              "value": "Searching home",
+              "type": "active"
+            },
+            {
+              "key": "borderCut",
+              "value": "Edge cut",
+              "type": "active"
+            },
+            {
+              "key": "zoneSearch",
+              "value": "Searching zone",
+              "type": "active"
+            },
+            {
+              "key": "zoneTraining",
+              "value": "Zone training",
+              "type": "active"
+            },
+            {
+              "key": "lifted",
+              "value": "Lifted (recovering)",
+              "type": "active"
+            },
+            {
+              "key": "trapped",
+              "value": "Trapped (recovering)",
+              "type": "active"
+            },
+            {
+              "key": "bladeBlocked",
+              "value": "Blade blocked (recovering)",
+              "type": "active"
+            },
+            {
+              "key": "offLimitsEscape",
+              "value": "Leaving off-limits area",
+              "type": "active"
+            },
+            {
+              "key": "remoteControl",
+              "value": "Remote control",
+              "type": "active"
+            },
+            {
+              "key": "debug",
+              "value": "Debug",
+              "type": "active"
+            },
+            {
+              "key": "offline",
+              "value": "Offline",
+              "type": "active"
+            },
+            {
+              "key": "unknown",
+              "value": "Unknown",
+              "type": "active"
+            }
+          ],
+          "value": "status.value",
+          "valueType": "string"
+        }
+      },
+      {
+        "label": "Error",
+        "displayType": "list",
+        "list": {
+          "alternatives": [
+            {
+              "key": "none",
+              "value": "No error",
+              "type": "active"
+            },
+            {
+              "key": "trapped",
+              "value": "Trapped",
+              "type": "active"
+            },
+            {
+              "key": "lifted",
+              "value": "Lifted",
+              "type": "active"
+            },
+            {
+              "key": "wireMissing",
+              "value": "Wire missing",
+              "type": "active"
+            },
+            {
+              "key": "outsideWire",
+              "value": "Outside wire",
+              "type": "active"
+            },
+            {
+              "key": "rainDelay",
+              "value": "Rain delay",
+              "type": "active"
+            },
+            {
+              "key": "closeDoorToMow",
+              "value": "Close door to mow",
+              "type": "active"
+            },
+            {
+              "key": "closeDoorToGoHome",
+              "value": "Close door to go home",
+              "type": "active"
+            },
+            {
+              "key": "bladeMotorFault",
+              "value": "Blade motor blocked",
+              "type": "active"
+            },
+            {
+              "key": "wheelMotorFault",
+              "value": "Wheel motor blocked",
+              "type": "active"
+            },
+            {
+              "key": "trappedTimeout",
+              "value": "Trapped (timed out)",
+              "type": "active"
+            },
+            {
+              "key": "upsideDown",
+              "value": "Upside down",
+              "type": "active"
+            },
+            {
+              "key": "batteryLow",
+              "value": "Battery low",
+              "type": "active"
+            },
+            {
+              "key": "wireReversed",
+              "value": "Wire reversed",
+              "type": "active"
+            },
+            {
+              "key": "chargeError",
+              "value": "Charge error",
+              "type": "active"
+            },
+            {
+              "key": "homeFindTimeout",
+              "value": "Could not find home",
+              "type": "active"
+            },
+            {
+              "key": "locked",
+              "value": "Locked",
+              "type": "active"
+            },
+            {
+              "key": "batteryTempError",
+              "value": "Battery temperature",
+              "type": "active"
+            },
+            {
+              "key": "dummyModel",
+              "value": "Dummy model",
+              "type": "active"
+            },
+            {
+              "key": "batteryTrunkOpen",
+              "value": "Battery trunk open",
+              "type": "active"
+            },
+            {
+              "key": "wireSync",
+              "value": "Wire sync",
+              "type": "active"
+            },
+            {
+              "key": "unknown",
+              "value": "Unknown",
+              "type": "active"
+            }
+          ],
+          "value": "error.value",
+          "valueType": "string"
+        }
+      }
+    ],
+    "actions": []
+  }
+}

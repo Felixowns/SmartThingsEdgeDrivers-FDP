@@ -1,0 +1,84 @@
+{
+  "name": "Mower Status",
+  "attributes": {
+    "status": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "enum": [
+              "home",
+              "charging",
+              "mowing",
+              "goingHome",
+              "paused",
+              "idle",
+              "startSequence",
+              "leavingHome",
+              "followingWire",
+              "searchingWire",
+              "searchingHome",
+              "borderCut",
+              "zoneSearch",
+              "zoneTraining",
+              "lifted",
+              "trapped",
+              "bladeBlocked",
+              "offLimitsEscape",
+              "remoteControl",
+              "debug",
+              "offline",
+              "unknown"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "value"
+        ]
+      },
+      "enumCommands": []
+    },
+    "error": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "enum": [
+              "none",
+              "trapped",
+              "lifted",
+              "wireMissing",
+              "outsideWire",
+              "rainDelay",
+              "closeDoorToMow",
+              "closeDoorToGoHome",
+              "bladeMotorFault",
+              "wheelMotorFault",
+              "trappedTimeout",
+              "upsideDown",
+              "batteryLow",
+              "wireReversed",
+              "chargeError",
+              "homeFindTimeout",
+              "locked",
+              "batteryTempError",
+              "dummyModel",
+              "batteryTrunkOpen",
+              "wireSync",
+              "unknown"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "value"
+        ]
+      },
+      "enumCommands": []
+    }
+  },
+  "commands": {}
+}

@@ -1,0 +1,255 @@
+name: bluelink-vehicle-ev
+components:
+- id: main
+  label: Vehicle
+  capabilities:
+  - id: lock
+    version: 1
+  - id: battery
+    version: 1
+  - id: vehicleRange
+    version: 1
+  - id: vehicleOdometer
+    version: 1
+  - id: vehicleInformation
+    version: 1
+  - id: refresh
+    version: 1
+  categories:
+  - name: Car
+- id: climate
+  label: Climate
+  capabilities:
+  - id: switch
+    version: 1
+  - id: vehicleHvac
+    version: 1
+  - id: vehicleHvacRemoteSwitch
+    version: 1
+  - id: temperatureMeasurement
+    version: 1
+  categories:
+  - name: AirConditioner
+- id: charging
+  label: Charging
+  capabilities:
+  - id: switch
+    version: 1
+  categories:
+  - name: ElectricVehicleCharger
+- id: chargePort
+  label: Charge port
+  capabilities:
+  - id: doorControl
+    version: 1
+  categories:
+  - name: Door
+- id: doors
+  label: Doors
+  capabilities:
+  - id: contactSensor
+    version: 1
+  categories:
+  - name: ContactSensor
+- id: trunk
+  label: Trunk
+  capabilities:
+  - id: contactSensor
+    version: 1
+  categories:
+  - name: ContactSensor
+- id: hood
+  label: Hood
+  capabilities:
+  - id: contactSensor
+    version: 1
+  categories:
+  - name: ContactSensor
+- id: windows
+  label: Windows
+  capabilities:
+  - id: contactSensor
+    version: 1
+  - id: vehicleWindowState
+    version: 1
+  categories:
+  - name: Window
+- id: warnings
+  label: Warnings
+  capabilities:
+  - id: vehicleWarning
+    version: 1
+  - id: vehicleTirePressureMonitor
+    version: 1
+  categories:
+  - name: Others
+- id: battery12v
+  label: 12V battery
+  capabilities:
+  - id: battery
+    version: 1
+  categories:
+  - name: Battery
+- id: location
+  label: At home
+  capabilities:
+  - id: presenceSensor
+    version: 1
+  categories:
+  - name: PresenceSensor
+- id: hazards
+  label: Flash hazard lights
+  capabilities:
+  - id: momentary
+    version: 1
+  categories:
+  - name: Others
+- id: horn
+  label: Hazard lights + horn
+  capabilities:
+  - id: momentary
+    version: 1
+  categories:
+  - name: Others
+- id: forceRefresh
+  label: Wake car & refresh
+  capabilities:
+  - id: momentary
+    version: 1
+  categories:
+  - name: Others
+preferences:
+- name: bridgeIp
+  title: Bridge IP address
+  description: Phone/PC running bluelink_bridge.py
+  required: false
+  preferenceType: string
+  definition:
+    stringType: text
+    default: 192.168.1.17
+- name: bridgePort
+  title: Bridge port
+  required: false
+  preferenceType: integer
+  definition:
+    minimum: 1
+    maximum: 65535
+    default: 8081
+- name: bridgeKey
+  title: Bridge API key
+  description: Same as api_key in config.json (blank if unused)
+  required: false
+  preferenceType: string
+  definition:
+    stringType: password
+    default: ''
+- name: climateTemp
+  title: Climate temperature
+  description: Cabin target for remote start
+  required: false
+  preferenceType: number
+  definition:
+    minimum: 14
+    maximum: 90
+    default: 72
+- name: climateUnit
+  title: Temperature unit
+  required: false
+  preferenceType: enumeration
+  definition:
+    options:
+      F: Fahrenheit
+      C: Celsius
+    default: F
+- name: climateDuration
+  title: Remote start duration (minutes)
+  required: false
+  preferenceType: integer
+  definition:
+    minimum: 1
+    maximum: 30
+    default: 10
+- name: climateDefrost
+  title: Front defrost on remote start
+  required: false
+  preferenceType: boolean
+  definition:
+    default: false
+- name: climateHeating
+  title: Heated accessories
+  description: Region dependent; unsupported values are ignored by the car
+  required: false
+  preferenceType: enumeration
+  definition:
+    options:
+      '0': 'Off'
+      '1': Steering wheel + rear window
+      '2': Rear window only
+      '3': Steering wheel only
+      '4': All (US Hyundai)
+    default: '0'
+- name: seatDriver
+  title: Driver seat
+  description: Only cars with remote seat control
+  required: false
+  preferenceType: enumeration
+  definition:
+    options: &id001
+      '0': Off (don't change)
+      '1': 'On'
+      '2': 'Off'
+      '3': Low cool
+      '4': Medium cool
+      '5': High cool
+      '6': Low heat
+      '7': Medium heat
+      '8': High heat
+    default: '0'
+- name: seatPassenger
+  title: Passenger seat
+  required: false
+  preferenceType: enumeration
+  definition:
+    options: *id001
+    default: '0'
+- name: homeLatitude
+  title: Home latitude
+  description: For the At Home sensor, e.g. 40.7128
+  required: false
+  preferenceType: string
+  definition:
+    stringType: text
+    default: ''
+- name: homeLongitude
+  title: Home longitude
+  description: e.g. -74.0060
+  required: false
+  preferenceType: string
+  definition:
+    stringType: text
+    default: ''
+- name: homeRadius
+  title: Home radius (meters)
+  required: false
+  preferenceType: integer
+  definition:
+    minimum: 25
+    maximum: 5000
+    default: 200
+- name: chargeLimitAc
+  title: AC charge limit (%)
+  description: Sent to the car when changed
+  required: false
+  preferenceType: integer
+  definition:
+    minimum: 50
+    maximum: 100
+    default: 90
+- name: chargeLimitDc
+  title: DC charge limit (%)
+  required: false
+  preferenceType: integer
+  definition:
+    minimum: 50
+    maximum: 100
+    default: 80
