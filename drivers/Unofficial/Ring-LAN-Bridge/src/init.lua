@@ -10,8 +10,12 @@ local json = require("st.json")
 -- socket.http ignores a per-request `timeout` field; this module-level value is what it uses.
 http.TIMEOUT = 3
 
-local DEFAULT_BRIDGE_IP = "192.168.1.17"
-local DEFAULT_BRIDGE_PORT = 8080
+local DEFAULT_BRIDGE_IP = "192.168.1.215"
+local DEFAULT_BRIDGE_PORT = 8091
+-- Previous default (the old phone). Devices still set to it, or to a mix of the
+-- old and new defaults, use the new one, so nobody has to edit each device.
+local OLD_BRIDGE_IP = "192.168.1.17"
+local OLD_BRIDGE_PORT = 8080
 local FALLBACK_POLL_SECONDS = 30   -- safety net only; real-time updates arrive by push
 local SUBSCRIBE_MIN_INTERVAL = 60  -- seconds between (non-forced) re-registrations
 local EVENT_PATH = "/ring/event"
@@ -34,6 +38,10 @@ local function get_bridge_config(device)
   local ip = prefs.bridgeIp
   if ip == nil or ip == "" then ip = DEFAULT_BRIDGE_IP end
   local port = tonumber(prefs.bridgePort) or DEFAULT_BRIDGE_PORT
+  if (ip == OLD_BRIDGE_IP or ip == DEFAULT_BRIDGE_IP)
+    and (port == OLD_BRIDGE_PORT or port == DEFAULT_BRIDGE_PORT) then
+    return DEFAULT_BRIDGE_IP, DEFAULT_BRIDGE_PORT
+  end
   return ip, port
 end
 
