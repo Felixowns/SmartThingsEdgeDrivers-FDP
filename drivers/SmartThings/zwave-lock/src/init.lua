@@ -40,8 +40,6 @@ function LockLifecycle.device_added(driver, device)
     command = capabilities.refresh.commands.refresh.NAME,
     args = {}
   })
-  -- ensure our user/credential state is accurate to the current device state
-  device.thread:call_with_delay(5, function() lock_utils.sync_device_state(device) end)
 end
 
 function LockLifecycle.init(driver, device)
@@ -56,10 +54,22 @@ function LockLifecycle.init(driver, device)
     device:emit_event(capabilities.lockCredentials.supportedCredentials({ consts.CRED_TYPE_PIN }, { visibility = { displayed = false } }))
   end
 
+  -- existing devices may predate the default PIN length being set
+  lock_utils.ensure_pin_length_bounds(device)
+
   if device:supports_capability(capabilities.tamperAlert) then
     -- ensure our user/credential state is accurate to the current device state
     device:emit_event(capabilities.tamperAlert.tamper.clear())
   end
+
+  -- read the lock's capacity if it has never been reported, so the user/credential tables know their limits.
+  if device:supports_capability(capabilities.lockCredentials) and lock_utils.capacity_unknown(device) then
+    device:send(UserCode:UsersNumberGet({}))
+  end
+
+  -- ensure our user/credential state is accurate to the current device state.
+  -- the delay allows the number of supported users to be read first.
+  device.thread:call_with_delay(15, function() lock_utils.sync_device_state(device) end)
 end
 
 function LockLifecycle.driver_switched(driver, device)
