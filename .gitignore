@@ -10,3 +10,15 @@ tools/coverage_output_html/
 tools/__pycache__/
 .DS_Store
 .venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Bluelink probe captures: contain VINs and GPS locations (only *_redacted.json may be committed)
+drivers/Unofficial/bluelink-lan-bridge/bridge/probe_*.json
+!drivers/Unofficial/bluelink-lan-bridge/bridge/probe_*_redacted.json
+
+# LAN bridge logins and tokens
+drivers/Unofficial/*/bridge/config.json
+drivers/Unofficial/*/bridge/.*token*
