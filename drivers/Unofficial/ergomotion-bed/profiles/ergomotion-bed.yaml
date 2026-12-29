@@ -21,6 +21,8 @@ components:
     version: 1
   - id: massageTimeChange
     version: 1
+  categories:
+  - name: Bed
 - id: head
   label: "Head Position"
   capabilities:
