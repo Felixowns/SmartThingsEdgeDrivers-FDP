@@ -1,0 +1,5 @@
+name: 'Couch and Recliner'
+packageKey: 'couch-bridge'
+permissions:
+  matter: {}
+description: "Couch and recliner controls for the homemade ESP32 couch bridge (firmware 0.4.0 or later)"

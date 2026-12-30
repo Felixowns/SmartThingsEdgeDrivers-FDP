@@ -1,0 +1,113 @@
+name: recliner
+components:
+- id: main
+  label: Recliner
+  capabilities:
+  - id: momentary
+    version: 1
+  - id: motionBed
+    version: 1
+  - id: refresh
+    version: 1
+  categories:
+  - name: Bed
+- id: light
+  label: Light
+  capabilities:
+  - id: switch
+    version: 1
+  - id: switchLevel
+    version: 1
+    config:
+      values:
+        - key: "level.value"
+          range: [1, 100]
+  - id: mode
+    version: 1
+  categories:
+  - name: Light
+deviceConfig:
+  dashboard:
+    states:
+    - component: main
+      capability: momentary
+      version: 1
+    actions:
+    - component: main
+      capability: momentary
+      version: 1
+  detailView:
+  - component: main
+    capability: momentary
+    version: 1
+    patch:
+    - op: replace
+      path: /0/label
+      value: Stop
+  - component: main
+    capability: motionBed
+    version: 1
+  - component: main
+    capability: refresh
+    version: 1
+  - component: light
+    capability: switch
+    version: 1
+  - component: light
+    capability: switchLevel
+    version: 1
+    values:
+    - key: "level.value"
+      range: [1, 100]
+  - component: light
+    capability: mode
+    version: 1
+    patch:
+    - op: replace
+      path: /0/label
+      value: Light timer
+  automation:
+    conditions:
+    - component: light
+      capability: switch
+      version: 1
+    - component: light
+      capability: switchLevel
+      version: 1
+      values:
+      - key: "level.value"
+        range: [1, 100]
+    - component: light
+      capability: mode
+      version: 1
+      patch:
+      - op: replace
+        path: /0/label
+        value: Light timer
+    actions:
+    - component: main
+      capability: momentary
+      version: 1
+      patch:
+      - op: replace
+        path: /0/label
+        value: Stop
+    - component: main
+      capability: motionBed
+      version: 1
+    - component: light
+      capability: switch
+      version: 1
+    - component: light
+      capability: switchLevel
+      version: 1
+      values:
+      - key: "level.value"
+        range: [1, 100]
+    - component: light
+      capability: mode
+      version: 1
+      patch:
+      - op: replace
+        path: /0/label
+        value: Light timer

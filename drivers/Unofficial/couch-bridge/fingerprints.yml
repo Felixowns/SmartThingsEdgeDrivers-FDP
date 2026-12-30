@@ -1,0 +1,7 @@
+# These are Espressif's shared test IDs, so another homemade ESP32 Matter device could match too.
+matterManufacturer:
+  - id: "couch-bridge"
+    deviceLabel: Couch
+    vendorId: 0xFFF1
+    productId: 0x8000
+    deviceProfileName: couch
